@@ -24,7 +24,8 @@
 
 ### Board.java
 
-`package ch20.oracle.sec12;
+``` java 
+package ch20.oracle.sec12;
 
 import java.util.Date;
 
@@ -40,7 +41,8 @@ public class Board {
 	private String bwriter;
 	private Date bdate;	
 		
-}`
+}
+```
 게시판의 변수들인 게시물번호, 게시글 제목, 게시글 내용, 작성자, 작성날짜를 담고
 Getter와 Setter를 람복을 통해 불러옴
 (람복 실행을 위해서는 라이브러리에 lambok.jar 필요함)
