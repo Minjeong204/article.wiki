@@ -126,21 +126,7 @@ public void list() {
 		//메인 메뉴 출력
 		mainMenu();
 	}
-	public void mainMenu() {
-		System.out.println();
-		System.out.println("-----------------------------------------------------------------------");
-		System.out.println("메인 메뉴: 1.Create | 2.Read | 3.Clear | 4.Exit");
-		System.out.print("메뉴 선택: ");
-		String menuNo = scanner.nextLine();
-		System.out.println();
 
-		switch (menuNo) {
-		case "1" -> create();
-		case "2" -> read();
-		case "3" -> clear();
-		case "4" -> exit();
-		}
-	}
 ```
 게시물 목록을 불러옴
 
