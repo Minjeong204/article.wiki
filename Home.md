@@ -353,7 +353,7 @@ executeUpdate를 통해 쿼리문 실행 
 ***
 
 ### Main.java - clear()
-`	public void clear() {
+`public void clear() {
 		System.out.println("[게시물 전체 삭제]");
 		System.out.println("-------------------------------------------------------------------");
 		System.out.println("보조 메뉴: 1.Ok | 2.Cancel");
