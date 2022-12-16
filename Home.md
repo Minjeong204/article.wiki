@@ -57,7 +57,8 @@ Getter와 Setter를 람복을 통해 불러옴
 ***
 ### Main.java
 
-`public class Main {
+``` java
+public class Main {
 	// Field
 	private Scanner scanner = new Scanner(System.in);
 	private Connection conn;
@@ -71,7 +72,8 @@ Getter와 Setter를 람복을 통해 불러옴
 			e.printStackTrace();
 			exit();
 		}
-	}`
+	}
+```
 
 스캐너와 OracleDB와 연결할 Connection conn을 생성
 
@@ -84,7 +86,8 @@ Main()생성자를 통해, Oracle과 연결
 ***
 ### Main.java -list()
 
-`public void list() {
+``` java
+public void list() {
 		//타이틀 및 컬럼명 출력
 		System.out.println();
 		System.out.println("[게시물 목록]");
@@ -138,7 +141,7 @@ Main()생성자를 통해, Oracle과 연결
 		case "4" -> exit();
 		}
 	}
-`
+```
 게시물 목록을 불러옴
 
 쿼리문을 String으로 입력 후, 실행시킴
@@ -150,7 +153,8 @@ Board의 bno, btitle, bcontetn, bwriter, bdate를 통해 가져옴, 
 
 ### Main.java - mainMenu()
 
-`public void mainMenu() {
+``` java
+public void mainMenu() {
 		System.out.println();
 		System.out.println("-----------------------------------------------------------------------");
 		System.out.println("메인 메뉴: 1.Create | 2.Read | 3.Clear | 4.Exit");
@@ -164,7 +168,8 @@ Board의 bno, btitle, bcontetn, bwriter, bdate를 통해 가져옴, 
 		case "3" -> clear();
 		case "4" -> exit();
 		}
-	}`
+	}
+```
 메인메뉴를 불러오고
 사용자의 입력값을 받아
 case문을 통해 시행
@@ -173,7 +178,8 @@ case문을 통해 시행
 
 ### Main.java - create()
 
-` public void create() {
+``` java
+ public void create() {
 		// 입력 받기
 		Board board = new Board();
 		System.out.println("[새 게시물 입력]");
@@ -208,7 +214,8 @@ case문을 통해 시행
 
 		// 게시물 목록 출력
 		list();
-	} `
+	} 
+```
 
 새게시물의 제목, 내용, 작성자를 입력받아
 쿼리문(select문)을 pstmt로 하여금 실행시킴
@@ -221,7 +228,8 @@ case문을 통해 시행
 ***
 
 ### Main.java - read()
-`public void read() {
+``` java
+public void read() {
 		// 입력 받기
 		System.out.println("[게시물 읽기]");
 		System.out.print("bno: ");
@@ -268,7 +276,8 @@ case문을 통해 시행
 
 		// 게시물 목록 출력
 		list();
-	}`
+	}
+```
 읽을 게시물의 번호를 사용자에게 입력받아
 쿼리문(조회)을 pstmt로 하여금 실행 시킴
 
@@ -285,7 +294,8 @@ Board의 변수드를 getter와 setter를 통해
 
 ### Main.java - update(Board board)
 
-`public void update(Board board) {
+``` java
+public void update(Board board) {
 		// 수정 내용 입력 받기
 		System.out.println("[수정 내용 입력]");
 		System.out.print("제목: ");
@@ -318,7 +328,8 @@ Board의 변수드를 getter와 setter를 통해
 
 		// 게시물 목록 출력
 		list();
-	}`
+	}
+```
 수정할 게시물을 read에서  입력받은 것을 전달받아
 쿼리문(update문)을 pstmt로 하여금 실행 시킴
 
@@ -334,7 +345,8 @@ Board의 변수들을 getter와 setter를 통해
 
 ### Main.java - delete(Board board)
 
-`public void delete(Board board) {
+``` java
+public void delete(Board board) {
 		// boards 테이블에 게시물 정보 삭제
 		try {
 			String sql = "DELETE FROM boards WHERE bno=?";
@@ -350,7 +362,7 @@ Board의 변수들을 getter와 setter를 통해
 		// 게시물 목록 출력
 		list();
 	}
-`
+```
 삭제할 게시물의 번호를 사용자에게 입력받은
 read()로부터 전달받아 
 쿼리문(delete문)을 pstmt로 하여금 실행 시킴
@@ -363,7 +375,8 @@ executeUpdate를 통해 쿼리문 실행 
 
 ### Main.java - clear()
 
-`public void clear() {
+``` java
+public void clear() {
 		System.out.println("[게시물 전체 삭제]");
 		System.out.println("-------------------------------------------------------------------");
 		System.out.println("보조 메뉴: 1.Ok | 2.Cancel");
@@ -379,7 +392,8 @@ executeUpdate를 통해 쿼리문 실행 
 			} catch (Exception e) {
 				e.printStackTrace();
 				exit();
-			}`
+			}
+```
 
 쿼리문(truncate문)을 pstmt로 하여금 실행 시키고
 게시물 목록을 출력함
