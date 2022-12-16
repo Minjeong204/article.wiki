@@ -23,6 +23,7 @@
 ## 코드 분석
 
 ### Board.java
+
 `package ch20.oracle.sec12;
 
 import java.util.Date;
@@ -54,6 +55,7 @@ Getter와 Setter를 람복을 통해 불러옴
 
 ***
 ### Main.java
+
 `public class Main {
 	// Field
 	private Scanner scanner = new Scanner(System.in);
@@ -80,6 +82,7 @@ Main()생성자를 통해, Oracle과 연결
 
 ***
 ### Main.java -list()
+
 `public void list() {
 		//타이틀 및 컬럼명 출력
 		System.out.println();
@@ -145,6 +148,7 @@ Board의 bno, btitle, bcontetn, bwriter, bdate를 통해 가져옴, 
 ***
 
 ### Main.java - mainMenu()
+
 `public void mainMenu() {
 		System.out.println();
 		System.out.println("-----------------------------------------------------------------------");
@@ -167,7 +171,8 @@ case문을 통해 시행
 ***
 
 ### Main.java - create()
-`public void create() {
+
+` public void create() {
 		// 입력 받기
 		Board board = new Board();
 		System.out.println("[새 게시물 입력]");
@@ -202,7 +207,8 @@ case문을 통해 시행
 
 		// 게시물 목록 출력
 		list();
-	}`
+	} `
+
 새게시물의 제목, 내용, 작성자를 입력받아
 쿼리문(select문)을 pstmt로 하여금 실행시킴
 
@@ -277,7 +283,8 @@ Board의 변수드를 getter와 setter를 통해
 ***
 
 ### Main.java - update(Board board)
-`	public void update(Board board) {
+
+`public void update(Board board) {
 		// 수정 내용 입력 받기
 		System.out.println("[수정 내용 입력]");
 		System.out.print("제목: ");
@@ -325,6 +332,7 @@ Board의 변수들을 getter와 setter를 통해
 ***
 
 ### Main.java - delete(Board board)
+
 `public void delete(Board board) {
 		// boards 테이블에 게시물 정보 삭제
 		try {
@@ -353,6 +361,7 @@ executeUpdate를 통해 쿼리문 실행 
 ***
 
 ### Main.java - clear()
+
 `public void clear() {
 		System.out.println("[게시물 전체 삭제]");
 		System.out.println("-------------------------------------------------------------------");
