@@ -25,22 +25,15 @@
 ### Board.java
 
 `package ch20.oracle.sec12;
-
 import java.util.Date;
-
 import lombok.Data;
-
 @Data
 public class Board {
-
 	private int bno;
 	private String btitle;
 	private String bcontent;
 	private String bwriter;
-	private Date bdate;
-	
-	
-	
+	private Date bdate;			
 }`
 게시판의 변수들인 게시물번호, 게시글 제목, 게시글 내용, 작성자, 작성날짜를 담고
 Getter와 Setter를 람복을 통해 불러옴
