@@ -142,20 +142,234 @@ Main()생성자를 통해, Oracle과 연결
 Board의 bno, btitle, bcontetn, bwriter, bdate를 통해 가져옴, 
 에러발생시, 프로그램 종료
 
+***
 
-![008](https://user-images.githubusercontent.com/97210509/208011018-71e9040c-8248-4ed2-8e69-84f220ec99cb.png)
+### Main.java - mainMenu()
+`public void mainMenu() {
+		System.out.println();
+		System.out.println("-----------------------------------------------------------------------");
+		System.out.println("메인 메뉴: 1.Create | 2.Read | 3.Clear | 4.Exit");
+		System.out.print("메뉴 선택: ");
+		String menuNo = scanner.nextLine();
+		System.out.println();
 
-![009](https://user-images.githubusercontent.com/97210509/208011022-25501edb-5955-4718-b150-356c20a089af.png)
+		switch (menuNo) {
+		case "1" -> create();
+		case "2" -> read();
+		case "3" -> clear();
+		case "4" -> exit();
+		}
+	}`
+메인메뉴를 불러오고
+사용자의 입력값을 받아
+case문을 통해 시행
 
-![010](https://user-images.githubusercontent.com/97210509/208011023-687c0a72-427c-4d2c-8efc-2f4494bf2c01.png)
+***
 
-![011](https://user-images.githubusercontent.com/97210509/208011026-114872bd-a62c-496a-9f80-bd1b30b1edb1.png)
+### Main.java - create()
+`public void create() {
+		// 입력 받기
+		Board board = new Board();
+		System.out.println("[새 게시물 입력]");
+		System.out.print("제목: ");
+		board.setBtitle(scanner.nextLine());
+		System.out.print("내용: ");
+		board.setBcontent(scanner.nextLine());
+		System.out.print("작성자: ");
+		board.setBwriter(scanner.nextLine());
 
-![012](https://user-images.githubusercontent.com/97210509/208011030-280a74d5-2ebb-4b65-9602-617436193a4a.png)
+		// 보조 메뉴 출력
+		System.out.println("-----------------------------------------------------------------------");
+		System.out.println("보조 메뉴: 1.Ok | 2.Cancel");
+		System.out.print("메뉴 선택: ");
+		String menuNo = scanner.nextLine();
+		if (menuNo.equals("1")) {
+			// boards 테이블에 게시물 정보 저장
+			try {
+				String sql = "" + "INSERT INTO boards (bno, btitle, bcontent, bwriter, bdate) "
+						+ "VALUES (SEQ_BNO.NEXTVAL, ?, ?, ?, SYSDATE)";
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				pstmt.setString(1, board.getBtitle());
+				pstmt.setString(2, board.getBcontent());
+				pstmt.setString(3, board.getBwriter());
+				pstmt.executeUpdate();
+				pstmt.close();
+			} catch (Exception e) {
+				e.printStackTrace();
+				exit();
+			}
+		}
 
-![013](https://user-images.githubusercontent.com/97210509/208011031-82ec4964-671c-4f2f-9836-e02fe5b0b1ac.png)
+		// 게시물 목록 출력
+		list();
+	}`
+새게시물의 제목, 내용, 작성자를 입력받아
+쿼리문(select문)을 pstmt로 하여금 실행시킴
 
-![014](https://user-images.githubusercontent.com/97210509/208011032-e26cdfab-3232-48fa-82e1-3024a4c51803.png)
+이때 ?와 값들을 바인딩함
 
-![015](https://user-images.githubusercontent.com/97210509/208011034-36ede39c-84d2-4017-90ef-f7034e0d6d4a.png)
+오류발생시 exit()함수 시행
 
+
+***
+
+### Main.java - read()
+`public void read() {
+		// 입력 받기
+		System.out.println("[게시물 읽기]");
+		System.out.print("bno: ");
+		int bno = Integer.parseInt(scanner.nextLine());
+
+		// boards 테이블에서 해당 게시물을 가져와 출력
+		try {
+			String sql = "" + "SELECT bno, btitle, bcontent, bwriter, bdate " + "FROM boards " + "WHERE bno=?";
+			PreparedStatement pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, bno);
+			ResultSet rs = pstmt.executeQuery();
+			if (rs.next()) {
+				Board board = new Board();
+				board.setBno(rs.getInt("bno"));
+				board.setBtitle(rs.getString("btitle"));
+				board.setBcontent(rs.getString("bcontent"));
+				board.setBwriter(rs.getString("bwriter"));
+				board.setBdate(rs.getDate("bdate"));
+				System.out.println("#############");
+				System.out.println("번호: " + board.getBno());
+				System.out.println("제목: " + board.getBtitle());
+				System.out.println("내용: " + board.getBcontent());
+				System.out.println("작성자: " + board.getBwriter());
+				System.out.println("날짜: " + board.getBdate());
+				// 보조 메뉴 출력
+				System.out.println("-------------------------------------------------------------------");
+				System.out.println("보조 메뉴: 1.Update | 2.Delete | 3.List");
+				System.out.print("메뉴 선택: ");
+				String menuNo = scanner.nextLine();
+				System.out.println();
+
+				if (menuNo.equals("1")) {
+					update(board);
+				} else if (menuNo.equals("2")) {
+					delete(board);
+				}
+			}
+			rs.close();
+			pstmt.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+			exit();
+		}
+
+		// 게시물 목록 출력
+		list();
+	}`
+읽을 게시물의 번호를 사용자에게 입력받아
+쿼리문(조회)을 pstmt로 하여금 실행 시킴
+
+이때, bno와 ?를 바인딩시킨 후
+
+Board의 변수드를 getter와 setter를 통해
+가져와 조회 가능케 하고
+
+수정, 삭제, 리스트 조회를 보조메뉴를 통해
+시행케 함.
+ 
+
+***
+
+### Main.java - update(Board board)
+`	public void update(Board board) {
+		// 수정 내용 입력 받기
+		System.out.println("[수정 내용 입력]");
+		System.out.print("제목: ");
+		board.setBtitle(scanner.nextLine());
+		System.out.print("내용: ");
+		board.setBcontent(scanner.nextLine());
+		System.out.print("작성자: ");
+		board.setBwriter(scanner.nextLine());
+
+		// 보조 메뉴 출력
+		System.out.println("-------------------------------------------------------------------");
+		System.out.println("보조 메뉴: 1.Ok | 2.Cancel");
+		System.out.print("메뉴 선택: ");
+		String menuNo = scanner.nextLine();
+		if (menuNo.equals("1")) { // boards 테이블에서 게시물 정보 수정
+			try {
+				String sql = "" + "UPDATE boards SET btitle=?, bcontent=?, bwriter=? " + "WHERE bno=?";
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				pstmt.setString(1, board.getBtitle());
+				pstmt.setString(2, board.getBcontent());
+				pstmt.setString(3, board.getBwriter());
+				pstmt.setInt(4, board.getBno());
+				pstmt.executeUpdate();
+				pstmt.close();
+			} catch (Exception e) {
+				e.printStackTrace();
+				exit();
+			}
+		}
+
+		// 게시물 목록 출력
+		list();
+	}`
+수정할 게시물을 read에서  입력받은 것을 전달받아
+쿼리문(update문)을 pstmt로 하여금 실행 시킴
+
+이때, bno와 ?를 바인딩시킨 후
+
+Board의 변수들을 getter와 setter를 통해
+가져와 대입시키고 
+
+보조메뉴를 통해 한 번 더 확인 후
+시행케 함.
+ 
+***
+
+### Main.java - delete(Board board)
+`public void delete(Board board) {
+		// boards 테이블에 게시물 정보 삭제
+		try {
+			String sql = "DELETE FROM boards WHERE bno=?";
+			PreparedStatement pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, board.getBno());
+			pstmt.executeUpdate();
+			pstmt.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+			exit();
+		}
+
+		// 게시물 목록 출력
+		list();
+	}
+`
+삭제할 게시물의 번호를 사용자에게 입력받은
+read()로부터 전달받아 
+쿼리문(delete문)을 pstmt로 하여금 실행 시킴
+
+이때, bno와 ?를 바인딩시킨 후
+
+executeUpdate를 통해 쿼리문 실행 
+
+***
+
+### Main.java - clear()
+`	public void clear() {
+		System.out.println("[게시물 전체 삭제]");
+		System.out.println("-------------------------------------------------------------------");
+		System.out.println("보조 메뉴: 1.Ok | 2.Cancel");
+		System.out.print("메뉴 선택: ");
+		String menuNo = scanner.nextLine();
+		if (menuNo.equals("1")) {
+			// boards 테이블에 게시물 정보 전체 삭제
+			try {
+				String sql = "TRUNCATE TABLE boards";
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				pstmt.executeUpdate();
+				pstmt.close();
+			} catch (Exception e) {
+				e.printStackTrace();
+				exit();
+			}`
+
+쿼리문(truncate문)을 pstmt로 하여금 실행 시키고
+게시물 목록을 출력함
