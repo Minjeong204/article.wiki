@@ -17,7 +17,8 @@ Main에서 Board클래스를 참조하고 있음을 보여줍니다.
 
 **시퀀스 다이어그램**
 
-![image](https://user-images.githubusercontent.com/97210509/208009675-9bc8b18c-ac6c-45f3-a5a2-f07d4fa4a918.png)
+![image](https://user-images.githubusercontent.com/97210509/208233272-38b3e24c-90b4-4bbd-b01d-fad5bf51e961.png)
+
 
 **유스케이스 다이어그램**
 
