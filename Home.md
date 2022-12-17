@@ -29,7 +29,7 @@ mainMenu에서는 create, read, update, delete, clear, exit의 메소드가 시�
 
 **유스케이스 다이어그램**
 
-![image](https://user-images.githubusercontent.com/97210509/208234040-f2e580d9-a230-4635-abf2-3ce97b092864.png)
+![image](https://user-images.githubusercontent.com/97210509/208234096-41beb187-3a88-4973-8d0f-cf71e98e8180.png)
 
 
 
