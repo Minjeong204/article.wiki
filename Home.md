@@ -11,6 +11,9 @@
 
 ![image](https://user-images.githubusercontent.com/97210509/208009149-6642351e-8ea7-4139-9ad5-870ca5c511c6.png)
 
+Board와 Main은 서로 의존관계이며, 
+Main에서 Board클래스를 참조하고 있음을 보여줍니다.  참조의 형태는 객체 생성이며 이 참조는 계속 유지하지 않고 있습니다. 
+
 **시퀀스 다이어그램**
 
 ![image](https://user-images.githubusercontent.com/97210509/208009675-9bc8b18c-ac6c-45f3-a5a2-f07d4fa4a918.png)
