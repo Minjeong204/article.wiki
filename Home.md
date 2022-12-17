@@ -7,7 +7,7 @@
 - 게시판 비우기
 
 ## 다이어그램
-**클래스 다이어그램**
+### 클래스 다이어그램
 
 ![image](https://user-images.githubusercontent.com/97210509/208009149-6642351e-8ea7-4139-9ad5-870ca5c511c6.png)
 
@@ -15,7 +15,7 @@ Board와 Main은 서로 의존관계이며,
 Main에서 Board클래스를 참조하고 있음을 보여줍니다.  
 참조의 형태는 객체 생성이며 이 참조는 계속 유지하지 않고 있습니다. 
 
-**시퀀스 다이어그램**
+### 시퀀스 다이어그램
 
 ![image](https://user-images.githubusercontent.com/97210509/208233552-f55c4b04-fc77-4bb5-bf80-ab3ca6bd37e1.png)
 
@@ -27,11 +27,11 @@ Main에서 Board클래스를 참조하고 있음을 보여줍니다.  참조의 
 
 mainMenu에서는 create, read, update, delete, clear, exit의 메소드가 시행되며 각각 Board의 메소드를 사용하여 변수의 내용을 생성, 조회, 수정, 지우기, 모두 지우기의 기능을 시행하게 됩니다. exit의 경우 프로그램이 종료됩니다. 
 
-**유스케이스 다이어그램**
+### 유스케이스 다이어그램
 
 ![image](https://user-images.githubusercontent.com/97210509/208234096-41beb187-3a88-4973-8d0f-cf71e98e8180.png)
 
-
+사용자는 이 프로그램에서 생성, 조회, 수정, 삭제, 모두 삭제, 프로그램 종료의 기능이 있으며 수정과 삭제, 모두 지우기의 경우 게시글이 있어야 가능하므로 생성과 include 관계이며 조회의 경우는 비어있어도 조회가능하므로 include관계가 아닙니다.
 
 ## 코드 분석
 
