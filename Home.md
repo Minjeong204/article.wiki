@@ -173,6 +173,9 @@ public void mainMenu() {
 사용자의 입력값을 받아
 case문을 통해 시행
 
+![image](https://user-images.githubusercontent.com/97210509/208328930-74e518bd-2980-404b-8fc5-ce5d6f399002.png)
+
+
 ***
 
 ### Main.java - create()
@@ -222,6 +225,9 @@ case문을 통해 시행
 이때 ?와 값들을 바인딩함
 
 오류발생시 exit()함수 시행
+
+![image](https://user-images.githubusercontent.com/97210509/208328952-6690817b-41bf-4cdb-b960-7007a15e79f0.png)
+
 
 
 ***
@@ -288,6 +294,8 @@ Board의 변수드를 getter와 setter를 통해
 수정, 삭제, 리스트 조회를 보조메뉴를 통해
 시행케 함.
  
+![image](https://user-images.githubusercontent.com/97210509/208328968-c7c5ecdd-3e10-4986-acac-2c3aad80c8e5.png)
+
 
 ***
 
@@ -339,6 +347,9 @@ Board의 변수들을 getter와 setter를 통해
 
 보조메뉴를 통해 한 번 더 확인 후
 시행케 함.
+
+![image](https://user-images.githubusercontent.com/97210509/208328974-c69b7888-3e4d-4309-9eb4-545c182029f6.png)
+
  
 ***
 
@@ -370,6 +381,9 @@ read()로부터 전달받아 
 
 executeUpdate를 통해 쿼리문 실행 
 
+![image](https://user-images.githubusercontent.com/97210509/208328984-af3a8d4e-1969-4b79-9a66-d54aab11f1ef.png)
+
+
 ***
 
 ### Main.java - clear()
@@ -396,3 +410,6 @@ public void clear() {
 
 쿼리문(truncate문)을 pstmt로 하여금 실행 시키고
 게시물 목록을 출력함
+
+![image](https://user-images.githubusercontent.com/97210509/208328990-c42f6f89-0318-44be-9e34-5bc2251479d3.png)
+
