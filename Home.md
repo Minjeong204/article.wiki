@@ -29,10 +29,9 @@ mainMenu에서는 create, read, update, delete, clear, exit의 메소드가 시�
 
 ### 유스케이스 다이어그램
 
-![image](https://user-images.githubusercontent.com/97210509/208234096-41beb187-3a88-4973-8d0f-cf71e98e8180.png)
+![image](https://user-images.githubusercontent.com/97210509/208329419-b934d394-c61a-46d1-b2d6-f4ca10581256.png)
 
-사용자는 이 프로그램에서 생성, 조회, 수정, 삭제, 모두 삭제, 프로그램 종료의 기능이 있으며 수정과 삭제, 모두 지우기의 경우 게시글이 있어야 가능하므로 생성과 include 관계이며 조회의 경우는 비어있어도 조회가능하므로 include관계가 아닙니다.
-
+사용자는 이 프로그램에서 생성, 조회, 수정, 삭제, 모두 삭제, 프로그램 종료의 기능이 있으며 조회, 수정과 삭제, 모두 지우기의 경우 게시글 조회 수 가능하므로 조회와 include 관계이며 
 ## 코드 분석
 
 ### Board.java
