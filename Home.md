@@ -8,7 +8,7 @@
 
 ## 요구사항 명세서
 
-![게시판 개인 포트폴리오_복사본-005](https://user-images.githubusercontent.com/97210509/212597965-f74dc7ff-221e-4993-8c80-f447aae8aee5.png)
+![게시판 개인 포트폴리오_복사본-004](https://user-images.githubusercontent.com/97210509/212600467-864c4dff-6eaf-44c8-a36d-d5668d779013.png)
 
 ## 다이어그램
 ### 클래스 다이어그램
